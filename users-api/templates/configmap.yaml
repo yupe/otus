@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "h4app-config"
+  namespace: {{ .Release.Namespace }}
+data:
+  # Основной конфигурационный файл в YAML формате
+  app-config.yaml: |
+    # Application Configuration
+    {{- toYaml .Values.app | nindent 4 }}
